@@ -47,6 +47,10 @@ export default function Navbar() {
         </ul>
         <a
           href="#terminal-hint"
+          onClick={(e) => {
+            e.preventDefault();
+            window.dispatchEvent(new Event("neural:openTerminal"));
+          }}
           className="hidden rounded-full border border-cyan-400/40 px-4 py-1.5 text-xs text-cyan-300 transition-colors hover:bg-cyan-400/10 sm:block"
         >
           Ask AI

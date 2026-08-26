@@ -83,6 +83,10 @@ export default function Hero() {
           </a>
           <a
             href="#terminal-hint"
+            onClick={(e) => {
+              e.preventDefault();
+              window.dispatchEvent(new Event("neural:openTerminal"));
+            }}
             className="rounded-full border border-slate-600 px-8 py-3 text-sm font-semibold text-slate-300 transition-colors duration-300 hover:border-neon hover:text-neon"
           >
             Talk to My AI Twin

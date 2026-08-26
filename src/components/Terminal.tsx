@@ -69,6 +69,12 @@ export default function Terminal() {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
   }, [history, pending, open]);
 
+  useEffect(() => {
+    const handler = () => setOpen(true);
+    window.addEventListener("neural:openTerminal", handler);
+    return () => window.removeEventListener("neural:openTerminal", handler);
+  }, []);
+
   const handleDone = useCallback(() => {
     setHistory((h) => [...h, ...pending!.lines]);
     setPending(null);
