@@ -96,6 +96,11 @@ function NeuralField() {
   }, []);
 
   useFrame(({ clock, pointer }) => {
+    const pointsGeo = pointsRef.current?.geometry;
+    const linesGeo = linesRef.current?.geometry;
+    if (!pointsGeo?.attributes.position || !linesGeo?.attributes.position) {
+      return;
+    }
     const t = clock.getElapsedTime();
     const { basePos, phases, speeds } = field.current;
     const pos = positionArr.current;
@@ -129,9 +134,8 @@ function NeuralField() {
         }
       }
     }
-    const lineGeo = linesRef.current!.geometry;
-    (lineGeo.attributes.position as THREE.BufferAttribute).needsUpdate = true;
-    lineGeo.setDrawRange(0, seg * 2);
+    (linesRef.current!.geometry.attributes.position as THREE.BufferAttribute).needsUpdate = true;
+    linesRef.current!.geometry.setDrawRange(0, seg * 2);
 
     if (groupRef.current) {
       const tx = pointer.y * 0.22;

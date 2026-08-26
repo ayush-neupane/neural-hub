@@ -37,9 +37,13 @@ html {
 }
 
 body {
-  background: var(--color-void);
+  background: transparent;
   color: #e2e8f0;
   overflow-x: hidden;
+}
+
+html {
+  background: var(--color-void);
 }
 
 ::selection {
